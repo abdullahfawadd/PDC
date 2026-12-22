@@ -34,3 +34,10 @@ Debian WSL, MPICH, two local ranks with two threads each, seed 52. Solver report
 ## Data
 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Derived road data distributed under ODbL. To regenerate, download [Geofabrik Monaco](https://download.geofabrik.de/europe/monaco-latest.osm.pbf) as city.pbf, install osmium and networkx with pip and run python prepare.py. Latest data may change. The model uses the largest strongly connected component of selected road classes, approximate projected lengths and basic one-way rules. It omits traffic and turn restrictions. For coursework only.
 
+
+## Hosted 3D dispatch
+[Open RouteOptima](https://routeoptima-pdc.vercel.app). Select a van or a planned stop. Zoom to separate markers. Co-located parcels share a point. Fleet searches vans and parcel numbers. Analytics switches between verified CPU and GPU runs.
+
+Run the Colab notebook to generate another plan. The result link carries compressed JSON in a browser URL fragment. The dashboard removes it after loading. Treat links as copies of the data. If notebook output restrictions prevent opening a large link, use Import plan with the downloaded JSON. No shared server storage. Colab execution starts manually and depends on GPU availability.
+
+The hosted map requires WebGL2 and network access. MapLibre GL JS 5.6.2 with Esri World Imagery, Lucide 0.468.0 icons and OSM buildings. Run buildings.py with the same PBF to recreate the building layer. Missing heights use levels times 3 m or 12 m. No live GPS or terrain survey. The offline HTML retains a simpler vector map. Van artwork is illustrative.

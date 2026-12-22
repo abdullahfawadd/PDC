@@ -1,51 +1,77 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>RouteOptima · Dispatch</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel=icon href="data:,"><title>RouteOptima · Monaco</title>
+<link rel=stylesheet href=map.css><script src=map.js></script><script src=icons.js></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#182a29;font:14px Arial,sans-serif}header,section,nav,footer{display:flex;align-items:center;gap:16px}header{background:#102c2a;color:white;padding:18px 4%}strong{font-size:21px;letter-spacing:-1px}strong i{color:#caff6a}small,footer{color:#576c69}header span{color:#caff6a}main{width:92%;margin:30px auto}h1{font-size:32px;letter-spacing:-1px;margin:6px 0}button,label,a,input,select{font:inherit;border:1px solid #ced8d5;border-radius:8px;background:white;color:inherit;padding:10px;cursor:pointer;text-decoration:none}label{background:#ccfc79;color:#102c2a;border:none;margin-left:auto}label:focus-within{outline:3px solid orange}input[type=file]{position:absolute;width:1px;opacity:0}nav{margin:24px 0;background:white;border:1px solid #dae3df;border-radius:14px;padding:20px;justify-content:space-between}nav div{flex:1;padding-left:15px;border-left:3px solid #99cd52}b{display:block;font-size:26px;margin-top:6px;letter-spacing:-1px}article{display:grid;grid-template-columns: minmax(0,1fr) 340px;gap:18px}aside,figure{background:white;border-radius:16px;overflow:hidden;border:1px solid #dae3df;margin:0}aside{padding:18px}figure{position:relative;background:#102c2a;height:570px}canvas{width:100%;height:100%}figure section,figure footer{position:absolute;left:16px;right:16px;top:16px;justify-content:space-between;color:white}figure footer{top:auto;bottom:16px;font-size:12px}figure button{background:#234642;border-color:#58736b}aside section{justify-content:space-between;gap:5px}input{width:85px}p{line-height:1.6}#list{max-height:375px;overflow:auto}#list section{padding:10px 2px;border-top:1px solid #edf1ef;cursor:pointer}#list section:hover,#list .active{background:#e7f8d6}em{background:#e7efec;font:12px monospace;padding:6px;border-radius:5px}footer{margin-top:14px;justify-content:space-between}button:hover{border-color:#7fb03a}@media(max-width:850px){article{grid-template-columns:1fr}nav{display:grid;grid-template-columns:1fr 1fr}figure{height:390px}header span{display:none}main>section{flex-wrap:wrap}b{font-size:20px}}
-main>section{background:#073331 url(fleet.png) right center/auto 100% no-repeat;color:white;padding:26px;border-radius:18px;display:block}main>section small{color:#caff80}#csv{color:#12342e;margin-top:16px;background:#caff80;border:0}h1{font-size:38px;letter-spacing:-1.6px}body{font-family:"Segoe UI",Arial,sans-serif}nav{margin:16px 0}main{margin-top:18px}aside{height:570px}#list{height:350px}header{padding-block:12px}@media(max-width:720px){main>section{background-size:100% auto;background-position:bottom;padding:18px 18px 30%;background-color:#052e2c}h1{font-size:30px}nav{padding:12px}nav div{padding-left:8px}}
-
-header{background:white;color:#101f20;border-bottom:1px solid #ddd;padding:12px 2%}strong i{color:#92c900}header span,#csv{background:#d1ff53;color:#101f20;border-radius:9px;padding:10px 18px;font-weight:600;margin:0}label{background:white;border:1px solid #a7b5b4}
-main{width:96%;display:grid;grid-template-columns:320px minmax(0,1fr);gap:14px}article{display:contents}aside{grid-column:1;grid-row:1/4;height:auto;padding:14px}main>section{padding:0;background:none;color:#101f20}main>section small{color:#546769}main>section>div{display:flex;align-items:center;gap:18px;flex-wrap:wrap}h1{order:-1;margin:0}nav{margin:0;padding:0;background:none;border:none;gap:8px}nav div{background:white;border:1px solid #dbe3e2;border-radius:12px;padding:14px 10px;font-size:13px}b{font-size:clamp(18px,1.85vw,30px)}figure{height:clamp(435px,60vh,740px)}#list{height:300px}#list em{border-radius:50%;background:#d6ff77}#photo{height:135px;margin:14px 0;border-radius:10px;background:url(fleet.png) right center/cover}#detail{margin:8px 0 14px}#detail b{font-size:22px}#zoom{position:absolute;right:14px;top:74px;display:grid;gap:5px}#zoom button{color:white;font-size:18px}main>footer{grid-column:1/-1;margin:0}
-@media(max-width:1040px){main{display:block}nav,aside{margin:14px 0}header{gap:6px}header strong{font-size:17px}label,#csv{font-size:12px;padding:8px}#photo{background-size:cover;height:180px}figure{height:420px}main>section>div{gap:6px}#run{width:100%}}
+*{box-sizing:border-box}body{margin:0;font:15px Arial,sans-serif;color:#071411;background:#fbfcfd}header,section,nav,footer,button,label,a,.row{display:flex;align-items:center;gap:12px}header{padding:10px 1.5%;background:white;border-bottom:1px solid #ccd3da;box-shadow:0 2px 6px #13232309}strong{font-size:25px;letter-spacing:-1.3px;margin-right:3vw}strong span{color:#9ee900;font-size:32px}button,a,label,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #bcc5c7;border-radius:9px;padding:10px 15px;text-decoration:none;font-weight:600}button:hover,label:hover,a:hover{background:#eaffb8;color:#101716}svg{width:21px;height:21px;stroke-width:1.7}header button{border-color:transparent}header .active{background:#deff88}label{margin-left:auto}#file{position:absolute;opacity:0;width:1px}label:focus-within{outline:2px solid green}#csv{background:#bafa08}main{display:grid;grid-template-columns:25% 1fr;gap:14px;padding:14px 1%;height:calc(100dvh - 66px);min-height:730px}aside,footer,nav div,.row,.panel{background:white;border:1px solid #d6dce2;border-radius:13px}aside{padding:16px;display:flex;flex-direction:column;gap:12px;min-height:0;box-shadow:0 3px 7px #13252910}article{display:grid;grid-template-rows:auto auto minmax(360px,1fr) auto;gap:14px;min-width:0}h1{margin:0;font-size:clamp(30px,3vw,54px);letter-spacing:-2px}h1 small{font-weight:400;font-size:55%;letter-spacing:0;color:#45505e;margin-left:14px}select{font-size:clamp(20px,2vw,36px);padding:0;border:none;letter-spacing:-1px;font-weight:800}em{font:600 13px Arial;background:#eefadb;padding:7px;border-radius:9px;margin-left:auto;white-space:nowrap}#photo{aspect-ratio:1.46;max-width:32vh;width:100%;align-self:center;background:url(concept.png) 1.62% 20.17%/448% auto;border-radius:12px;flex:none}.row{padding:12px;font-size:17px;font-weight:bold;gap:7px}#list{overflow:auto;scrollbar-width:thin;flex:1}#list button{display:flex;width:100%;background:linear-gradient(#a3d500,#a3d500) 15px center/2px 100% no-repeat;gap:10px;padding:11px 3px;border-radius:0;border:0;border-bottom:1px solid #edf0f1;text-align:left;font-size:14px}#list button:hover,#list button.active{background-color:#effcd9}#list span{flex:1}#list small{display:block;color:#4b5656;font-weight:400;margin-top:4px}i.num{border-radius:50%;font:600 12px/23px Arial;min-width:25px;text-align:center;border:1px solid;background:white}nav{gap:10px}nav div{flex:1;padding:12px 15px;white-space:nowrap}nav svg,footer svg{width:27px;height:27px}b{display:block;font-size:clamp(23px,2.35vw,44px);letter-spacing:-1.4px;margin:5px 0}footer{padding:12px;justify-content:space-around;font-weight:600}footer section+section{border-left:1px solid #ccc;padding-left:4%}footer a{padding:5px 9px;font-size:13px}figure{margin:0;position:relative;overflow:hidden;background:#103836;border-radius:14px}#map{position:absolute;inset:0}#controls{position:absolute;right:14px;top:14px;display:grid;gap:7px}#controls button,#legend{background:#041d21dc;backdrop-filter:blur(7px);border:1px solid #ffffff90;color:white;padding:9px}#controls button:hover{background:#326363}#legend{position:absolute;bottom:32px;right:14px;border-radius:10px;font-size:13px;line-height:1.85;pointer-events:none}#legend span{color:#c7ff00}#legend summary{cursor:pointer;pointer-events:auto}.pin{border-radius:50%;padding:0;width:24px;height:24px;justify-content:center;border:2px solid #162321;font-size:12px;box-shadow:0 2px 5px #0005}.van{width:61px;height:31px;filter:drop-shadow(0 4px 3px #0009)}.panel{padding:20px;overflow:auto;position:absolute;inset:0}.panel button{margin-bottom:6px;width:100%;justify-content:space-between}.panel input{padding:10px;margin:12px 0;width:100%}.panel p{line-height:1.6}.panel progress{width:100%;accent-color:#86be00}.maplibregl-ctrl-scale{background:#081e24b0;color:white;border-color:white}.maplibregl-ctrl-attrib{font-size:10px}
+@media(max-width:1100px){main{grid-template-columns:285px minmax(0,1fr)}header{gap:5px}header button,label,footer{padding:8px;font-size:13px}nav div{padding:10px 7px}nav{gap:5px}strong{margin:0}footer{gap:5px;flex-wrap:wrap}footer section+section{padding-left:5px}}
+@media(max-width:900px){header{flex-wrap:wrap}header strong{width:100%}label{margin:0}main{display:flex;flex-direction:column;height:auto;padding:10px}article{order:-1;grid-template-rows:auto auto 470px auto}aside{height:690px}#photo{width:min(100%,330px);max-height:none;align-self:center}nav{flex-wrap:wrap}nav div{min-width:29%;font-size:12px}nav b{font-size:20px}nav svg{width:20px;height:20px}h1 small{display:block;margin:6px 0}#legend{font-size:11px}footer section{gap:5px}header button{gap:4px}}
 </style>
-<header><strong><i>↗</i> RouteOptima</strong><span>Dispatch</span><label>Import plan<input type=file accept=".json" id=file></label><button id=csv>↓ Export manifest</button></header>
-<main><section><div style="margin-right:auto"><small>MONACO &nbsp; / &nbsp; MORNING SHIFT</small><h1>Fleet overview</h1><small id=run>Loading plan…</small></div></section>
-<nav id=stats></nav><article><figure><canvas></canvas><div id=zoom><button aria-label="Zoom in" id=plus>+</button><button aria-label="Zoom out" id=minus>−</button></div><section><strong id=title></strong><button id=mode>All routes</button></section><footer><span>● Stops &nbsp; ■ Depot &nbsp; <span style="color:#ffab65">● Selected</span></span>© OpenStreetMap contributors</footer></figure>
-<aside><section><button id=prev aria-label="Previous van">←</button> Van <input aria-label="Van number" id=van type=number min=1 max=500 value=1><button id=next aria-label="Next van">→</button></section><div id=photo></div><p id=detail></p><section><small>STOP / PARCEL</small><small>ARRIVAL / WINDOW</small></section><div id=list></div></aside></article>
-<footer>Synthetic orders · 06:00 departure · Local time <a href="https://www.openstreetmap.org/copyright">OSM / ODbL</a></footer></main>
+<header><strong><span>∿</span> RouteOptima</strong><button class=active id=dispatch><i data-lucide=truck></i>Dispatch</button><button id=fleet><i data-lucide=layers></i>Fleet</button><button id=analytics><i data-lucide=chart-no-axes-column></i>Analytics</button><label><i data-lucide=download></i>Import plan<input type=file id=file accept=".json"></label><button id=csv><i data-lucide=upload></i>Export manifest</button></header>
+<main><aside><section><select id=van aria-label="Select van"></select><em>ϟ Electric</em></section><div id=photo></div><div class=row><i data-lucide=box></i>40 parcels<em>◉ Planned</em></div><div id=list></div></aside>
+<article><h1>Fleet overview <small>Monaco / Morning shift</small></h1><nav id=stats></nav>
+<figure><div id=map></div><div id=controls></div><details open id=legend><summary id=title></summary>❶ &nbsp; Delivery stop<br>▰ &nbsp; Selected stop preview<br>▥ &nbsp; 3D buildings</details><div class=panel hidden id=panel></div></figure>
+<footer id=run></footer></article></main>
 <script>
-const $=s=>document.getElementById(s),c=document.querySelector('canvas'),ctx=c.getContext('2d'),time=t=>new Date((21600+t)*1000).toISOString().slice(11,19)
-let zoom=1,d,r,all=false,sel=0
+const $=id=>document.getElementById(id),clock=t=>new Date((21600+t)*1000).toISOString().slice(11,16),num=i=>String(i+1).padStart(3,'0'),icon=name=>'<i data-lucide="'+name+'"></i>',colab='https://colab.research.google.com/github/abdullahfawadd/PDC/blob/main/RouteOptima.ipynb'
+let d,coords,r,idx,marks=[],sel=0,total,ready=false
+const map=new maplibregl.Map({container:'map',attributionControl:false,center:[7.422,43.735],zoom:14.5,pitch:46,maxPitch:70,style:{version:8,sources:{sky:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18,attribution:'Imagery © Esri, Maxar, Earthstar Geographics | <a href="https://osm.org/copyright">© OpenStreetMap</a>'},city:{type:'geojson',data:new URL('buildings.json',location.href).href}},layers:[{id:'base',type:'background',paint:{'background-color':'#12393f'}},{id:'sky',type:'raster',source:'sky',paint:{'raster-brightness-max':.76,'raster-contrast':.17,'raster-saturation':.25}},{id:'city',type:'fill-extrusion',source:'city',paint:{'fill-extrusion-color':'#9ba8ab','fill-extrusion-height':['get','h'],'fill-extrusion-opacity':.52}}]}})
+map.addControl(new maplibregl.AttributionControl({compact:true}))
+map.addControl(new maplibregl.ScaleControl({maxWidth:160}),'top-left')
+const line=coordinates=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates}})
+map.on('zoomend',()=>{if(ready&&r)select(sel,false,true)})
+map.on('load',()=>{
+for(let id of ['roads','route'])map.addSource(id,{type:'geojson',data:{type:'FeatureCollection',features:[]}})
+for(let [id,source,color,width,opacity] of [['roads','roads','#ecefef',1,.23],['shadow','route','#253000',10,.7],['active','route','#c4ff00',6,1]])map.addLayer({id,source,type:'line',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':color,'line-width':width,'line-opacity':opacity}})
+for(let [name,lng,lat] of [['Monaco',7.416,43.731],['Port Hercule',7.426,43.735],['Monte Carlo',7.427,43.740],['Fontvieille',7.415,43.725]]){
+let el=document.createElement('div');el.style.cssText='pointer-events:none;color:white;font:bold 16px Arial;text-shadow:0 1px 5px black,0 1px 4px black';el.textContent=name;new maplibregl.Marker({element:el}).setLngLat([lng,lat]).addTo(map)}
+ready=true;if(d)show(idx)
+})
 function load(p){
-if(p.routes?.length!==500||!p.nodes||!p.roads)throw Error('Invalid plan')
-d=p;let stops=d.routes.flatMap(v=>v.stops)
-$('run').textContent=(d.gpu?'CUDA + ':'')+'OpenMP · '+d.threads+' threads per process · '+d.ranks+' process(es)'
-$('stats').innerHTML=['Vans|500','Parcels|'+stops.length.toLocaleString('en-US'),'Distance|'+(d.routes.reduce((a,v)=>a+v.meters,0)/1000).toFixed(1)+' km','On time|'+(100*stops.filter(s=>s[4]>=s[2]&&s[4]<=s[3]).length/stops.length).toFixed(2)+'%','Solver time|'+Number(d.seconds).toFixed(2)+' s'].map(v=>'<div>'+v.replace('|','<b>')+'</b></div>').join('')
-show(1)}
-function show(i){zoom=1;
-i=Math.min(500,Math.max(1,Math.round(i)||1));$('van').value=i;r=d.routes[i-1];sel=0
-$('detail').innerHTML='<b>'+ (r.meters/1000).toFixed(2)+' km</b>'+r.stops.length+' parcels · Return '+time(r.seconds)
-$('list').innerHTML=r.stops.map(([id,u,a,b,t],j)=>'<section tabindex=0><em>'+String(j+1).padStart(2,'0')+'</em> #'+(+id+1)+'<div style="text-align:right;margin-left:auto">'+time(t)+'<br><small>'+time(a).slice(0,5)+' – '+time(b).slice(0,5)+'</small></div></section>').join('')
-$('list').scrollTop=0;[...$('list').children].forEach((e,j)=>{e.onclick=()=>{sel=j;all=false;draw()};e.onkeydown=k=>{if(k.key==='Enter')e.click()}});draw()}
-function draw(){
-if(!r)return
-$('title').textContent=all?'Fleet coverage':'Van '+String($('van').value).padStart(3,'0')
-$('mode').textContent=all?'Focus van':'All routes'
-;[...$('list').children].forEach((e,j)=>e.classList.toggle('active',j===sel))
-let w=c.clientWidth,h=c.clientHeight;c.width=w*2;c.height=h*2;ctx.scale(2,2)
-let pts=all?d.nodes:r.path.map(i=>d.nodes[i]),axis=k=>pts.map(p=>p[k]),lo=k=>Math.min(...axis(k)),hi=k=>Math.max(...axis(k)),z=zoom*Math.min((w-90)/Math.max(200,hi(0)-lo(0)),(h-150)/Math.max(200,hi(1)-lo(1))),x=(hi(0)+lo(0))/2,y=(hi(1)+lo(1))/2
-let p=d.nodes.map(([a,b])=>[w/2+(a-x)*z,h/2+(b-y)*z])
-ctx.lineJoin='round';ctx.lineCap='round'
-function lines(paths,color,width){ctx.beginPath();for(let path of paths){ctx.moveTo(...p[path[0]]);for(let i of path)ctx.lineTo(...p[i])}ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
-lines(d.roads,'#385652',all?1:3)
-if(all)lines(d.routes.map(v=>v.path),'#6daea2',1.6)
-lines([r.path],'#caff74',4)
-function dot(i,s,color){ctx.beginPath();ctx.arc(...p[i],s,0,7);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#102c2a';ctx.lineWidth=2;ctx.stroke()}
-r.stops.forEach(s=>dot(s[1],4,'white'));let [a,b]=p[r.path[0]];ctx.fillStyle='#caff74';ctx.fillRect(a-7,b-7,14,14);dot(r.stops[sel][1],8,'#ffab65')
-}
-$('mode').onclick=()=>{all=!all;zoom=1;draw()};onresize=draw;$('plus').onclick=()=>{zoom=Math.min(5,zoom*1.3);draw()};$('minus').onclick=()=>{zoom=Math.max(.3,zoom/1.3);draw()}
-$('prev').onclick=()=>show(+$('van').value-1);$('next').onclick=()=>show(+$('van').value+1);$('van').onchange=e=>show(+e.target.value)
+if(p.routes?.length!==500||!p.nodes?.every(a=>a.length===2&&a.every(Number.isFinite))||!p.roads?.every(a=>a.every(i=>Number.isInteger(i)&&p.nodes[i]))||!p.routes.every(v=>v.stops.length===40&&v.stops.every(s=>s.length===5&&s.every(Number.isFinite)&&p.nodes[s[1]])&&v.path.length>1&&v.path.every(i=>Number.isInteger(i)&&p.nodes[i])&&Number.isFinite(v.meters)&&Number.isFinite(v.seconds))||![p.seconds,p.ranks,p.threads].every(Number.isFinite))throw Error('Invalid plan')
+d=p;coords=d.nodes.map(([x,y])=>[7.4+x/80500,43.75-y/111200]);total=d.routes.reduce((s,v)=>s+v.meters,0)
+let stops=d.routes.flatMap(v=>v.stops)
+$('stats').innerHTML=[['truck','500','Vans'],['box','20,000','Parcels'],['route',(total/1000).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})+' km','Distance'],['circle-check',+(100*stops.filter(s=>s[4]>=s[2]&&s[4]<=s[3]).length/stops.length).toFixed(3)+'%','On time'],['zap',d.seconds.toFixed(2)+' s','Solver time']].map(([i,n,t])=>'<div>'+icon(i)+'<b>'+n+'</b>'+t+'</div>').join('')
+$('run').innerHTML='<section>'+icon('monitor')+(d.gpu?'CUDA · '+(d.seconds===4.10276?'Tesla T4':'GPU'):'CPU')+'</section><section>'+icon('boxes')+'MPI · '+d.ranks+' processes</section><section>'+icon('cpu')+'OpenMP · '+d.threads+' threads</section><a target=_blank href="'+colab+'">Run in Colab ↗</a>'
+$('van').innerHTML=d.routes.map((_,i)=>'<option value="'+i+'">Van '+num(i)+'</option>').join('')
+show(0)}
+function tab(id){for(let k of ['dispatch','fleet','analytics'])$(k).classList.toggle('active',k===id);$('panel').hidden=id==='dispatch'}
+function fit(){let bounds=new maplibregl.LngLatBounds();r.path.forEach(i=>bounds.extend(coords[i]));map.fitBounds(bounds,{padding:{top:65,left:42,right:79,bottom:70},pitch:45,maxZoom:16,duration:0})}
+function show(i){
+tab('dispatch');idx=i;r=d.routes[i];$('van').value=i;sel=0
+$('title').innerHTML='<span>━━</span> Assigned route · Van '+num(i)
+let depot=t=>'<div class=row>'+icon('flag')+' Depot (Monaco)<em>'+clock(t)+'</em></div>'
+$('list').innerHTML=depot(0)+r.stops.map(([id,u,a,b,t],j)=>'<button><i class=num>'+(j+1)+'</i>'+icon('box')+'<span>P-'+String(id+1).padStart(5,'0')+'<small>Window '+clock(a)+' – '+clock(b)+'</small></span>'+clock(t)+'</button>').join('')+depot(r.seconds)
+$('list').scrollTop=0;[...$('list').querySelectorAll('button')].forEach((b,j)=>b.onclick=()=>select(j))
+lucide.createIcons()
+if(!ready)return
+map.getSource('roads').setData({type:'FeatureCollection',features:d.roads.map(pair=>line(pair.map(k=>coords[k])))})
+map.getSource('route').setData(line(r.path.map(k=>coords[k])))
+fit();select(0,false)}
+function select(j,focus=true,refresh=false){
+if(!refresh)tab('dispatch');sel=j;let buttons=$('list').querySelectorAll('button');buttons.forEach((b,k)=>b.classList.toggle('active',k===j))
+if(focus)$('list').scrollTop=buttons[j].offsetTop-buttons[0].offsetTop
+marks.forEach(m=>m.remove());marks=[]
+let places=[],pos=coords[r.stops[j][1]]
+for(let k of [j,...r.stops.map((_,k)=>k)]){
+let loc=coords[r.stops[k][1]];let pt=map.project(loc);if(places.some(p=>p.dist(pt)<25))continue;places.push(pt)
+let el=document.createElement('button');el.className='pin';el.textContent=k+1;el.onclick=()=>select(k)
+marks.push(new maplibregl.Marker({element:el}).setLngLat(loc).addTo(map))}
+let el=document.createElement('div');el.className='van';el.innerHTML='<svg viewBox="0 0 90 44" style="width:100%;height:100%"><path fill="#fdfdfd" stroke="#222" d="M2 34V22L17 7 76 1 87 7 86 32 12 41Z"/><path fill="#283035" d="M7 22L18 10 31 11 24 23Z"/><path fill="#afe800" d="M40 35L81 13 81 23Z"/><circle cx="20" cy="36" r="6"/><circle cx="71" cy="30" r="6"/></svg>'
+marks.push(new maplibregl.Marker({element:el,offset:[0,-28]}).setLngLat(pos).addTo(map))
+if(focus)map.easeTo({center:pos,zoom:Math.max(map.getZoom(),16),duration:450})}
+$('van').onchange=e=>show(+e.target.value)
+$('dispatch').onclick=()=>{tab('dispatch');fit()}
+$('fleet').onclick=()=>{tab('fleet');$('panel').innerHTML='<h2>Fleet directory</h2><input type=search placeholder="Search van or parcel ID"><div id=results></div>'
+let search=$('panel').querySelector('input');(search.oninput=()=>{$('results').innerHTML=d.routes.map((v,i)=>!search.value||num(i).includes(search.value)||v.stops.some(s=>s[0]+1===+search.value)?'<button data-id="'+i+'">Van '+num(i)+'<span>'+(v.meters/1000).toFixed(2)+' km</span>Return '+clock(v.seconds)+'</button>':'').join('')||'No vans found'})()
+$('results').onclick=e=>{let b=e.target.closest('button');if(b)show(+b.dataset.id)}}
+$('analytics').onclick=()=>{tab('analytics');$('panel').innerHTML='<h2>Morning shift analysis</h2><p>Average route '+(total/500000).toFixed(2)+' km · Last return '+clock(Math.max(...d.routes.map(v=>v.seconds)))+'</p><h3>Distance per van</h3>'+[0,5,10,15,20].map(n=>{let count=d.routes.filter(v=>v.meters>=n*1000&&(n===20||v.meters<(n+5)*1000)).length;return '<p>'+n+(n===20?'+':'–'+(n+5))+' km · '+count+' vans<progress max=500 value='+count+'></progress></p>'}).join('')+'<p>Planned positions from synthetic orders. Select a stop to preview the van. Building heights include estimates.</p><button id=cpu>Load verified MPI CPU plan</button><button id=gpu>Load verified Colab T4 plan</button>';for(let id of ['cpu','gpu'])$(id).onclick=async()=>load(await (await fetch(id==='cpu'?'mpi.json':'plan.json')).json())}
+for(let [name,title,fn] of [['plus','Zoom in',()=>map.zoomIn()],['minus','Zoom out',()=>map.zoomOut()],['navigation','Fit route',fit],['layers','Toggle buildings',()=>map.setLayoutProperty('city','visibility',map.getLayoutProperty('city','visibility')==='none'?'visible':'none')],['rotate-3d','Toggle tilt',()=>map.easeTo({pitch:map.getPitch()?0:50})]]){
+let b=document.createElement('button');b.title=title;b.setAttribute('aria-label',title);b.innerHTML=icon(name);b.onclick=fn;$('controls').append(b)}
 $('file').onchange=async e=>{try{load(JSON.parse(await e.target.files[0].text()))}catch{alert('Choose a RouteOptima plan.json')}}
+const time=t=>new Date((21600+t)*1000).toISOString().slice(11,19)
 $('csv').onclick=()=>{let a=document.createElement('a');a.download='manifest.csv';a.href=URL.createObjectURL(new Blob([['van,stop,parcel,node,opens,closes,arrival',...d.routes.flatMap((v,i)=>v.stops.map(([id,u,s,e,t],j)=>[i+1,j+1,id+1,u,time(s),time(e),time(t)].join(',')))].join('\n')]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-fetch('plan.json').then(v=>v.json()).then(load).catch(()=>$('run').textContent='Import plan.json to start')
+async function start(){
+if(location.hash.startsWith('#plan=')){
+try{let bytes=Uint8Array.from(atob(location.hash.slice(6)),c=>c.charCodeAt(0));let stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));load(await new Response(stream).json());history.replaceState(null,'',location.pathname);return}catch{alert('Unable to read Colab result. Loading saved plan.')}}
+load(await (await fetch('plan.json')).json())}
+start()
 </script></html>
-
