@@ -6,7 +6,9 @@
 @media(max-width:900px){header{flex-wrap:wrap}header strong{width:100%}label{margin:0}main{display:flex;flex-direction:column;height:auto;padding:10px}article{order:-1;grid-template-rows:auto auto 470px auto}aside{height:690px}#photo{width:min(100%,330px);max-height:none;align-self:center}nav{flex-wrap:wrap}nav div{min-width:29%;font-size:12px}nav b{font-size:20px}nav svg{width:20px;height:20px}h1 small{display:block;margin:6px 0}#legend{font-size:11px}footer section{gap:5px}header button{gap:4px}}
 @media(min-width:1200px){main{padding:12px 6px;gap:10px;grid-template-columns:24.8% 1fr}aside{padding:18px}h1{padding-left:10px;font-weight:900;font-size:3.15vw}nav div{font-size:17px;padding:13px 18px}nav b{font-size:2.55vw;font-weight:900}header{font-size:17px}select{font-size:2.3vw}#list button{font-size:16px;padding:13px 4px}#list small{font-size:14px}footer{font-size:18px}.row{font-size:19px}#legend{font-size:14px;padding:13px 20px}}
 .maplibregl-canvas{filter:contrast(1.09) saturate(.92) hue-rotate(6deg)}.maplibregl-ctrl-attrib a{display:inline;padding:0;border:0;font:inherit;background:none}.maplibregl-ctrl-attrib{max-width:45vw}
-#map:after{content:"";position:absolute;inset:0;pointer-events:none;background:#007f8a35;mix-blend-mode:screen}</style>
+#map:after{content:"";position:absolute;inset:0;pointer-events:none;background:#006e803b;mix-blend-mode:screen}.van{width:80px;height:55px;background:url(concept.png) 61.52% 54.2%/1982% auto;clip-path:polygon(0 75%,6% 57%,18% 47%,31% 15%,40% 10%,87% 0,96% 6%,100% 48%,91% 66%,80% 70%,74% 63%,47% 80%,40% 96%,29% 96%,20% 88%,8% 90%);pointer-events:none}
+@media(min-width:901px){header{height:61px}main{min-height:0;height:calc(100dvh - 61px)}article{grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(7px,1.3vh,16px)}aside{padding:1vw;gap:1.25vh}#photo{max-width:43vh}nav div{padding:1.2vh 1vw}nav b{font-size:min(2.55vw,4.3vh)}h1{font-size:min(3.15vw,5.5vh)}footer{padding:8px}#legend{bottom:14px}}
+</style>
 <header><strong><span><svg viewBox="0 0 56 28" style="width:50px;height:27px;vertical-align:middle"><path fill="#acef00" d="M0 25L14 4Q22 -3 30 5L37 17L44 7H56L44 25Q36 31 29 23L21 11L12 25Z"/></svg></span> RouteOptima</strong><button class=active id=dispatch><i data-lucide=truck></i>Dispatch</button><button id=fleet><i data-lucide=layers></i>Fleet</button><button id=analytics><i data-lucide=chart-no-axes-column></i>Analytics</button><label><i data-lucide=download></i>Import plan<input type=file id=file accept=".json"></label><button id=csv><i data-lucide=upload></i>Export manifest</button></header>
 <main><aside><section><select id=van aria-label="Select van"></select><em>ϟ Electric</em></section><div id=photo></div><div class=row><i data-lucide=box></i>40 parcels<em>◉ Planned</em></div><div id=list></div></aside>
 <article><h1>Fleet overview <small>Monaco / Morning shift</small></h1><nav id=stats></nav>
@@ -15,14 +17,14 @@
 <script>
 const $=id=>document.getElementById(id),clock=t=>new Date((21600+t)*1000).toISOString().slice(11,16),num=i=>String(i+1).padStart(3,'0'),icon=name=>'<i data-lucide="'+name+'"></i>',colab='https://colab.research.google.com/github/abdullahfawadd/PDC/blob/main/RouteOptima.ipynb'
 let d,coords,r,idx,marks=[],sel=0,total,ready=false
-const map=new maplibregl.Map({container:'map',attributionControl:false,center:[7.422,43.735],zoom:14.5,pitch:46,maxPitch:70,style:{version:8,sources:{sky:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18,attribution:'Imagery © Esri, Maxar, Earthstar Geographics | <a href="https://osm.org/copyright">© OpenStreetMap</a>'},city:{type:'geojson',data:new URL('buildings.json',location.href).href}},layers:[{id:'base',type:'background',paint:{'background-color':'#12393f'}},{id:'sky',type:'raster',source:'sky',paint:{'raster-brightness-max':.72,'raster-contrast':.17,'raster-saturation':.25}},{id:'city',type:'fill-extrusion',source:'city',paint:{'fill-extrusion-color':'#9ba8ab','fill-extrusion-height':['get','h'],'fill-extrusion-opacity':.68}}]}})
+const map=new maplibregl.Map({container:'map',attributionControl:false,center:[7.422,43.735],zoom:14.5,pitch:46,maxPitch:70,style:{version:8,light:{anchor:'viewport',position:[1.5,235,54],intensity:.62},sources:{sky:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18,attribution:'Imagery © Esri, Maxar, Earthstar Geographics | <a href="https://osm.org/copyright">© OpenStreetMap</a>'},city:{type:'geojson',data:new URL('buildings.json',location.href).href}},layers:[{id:'base',type:'background',paint:{'background-color':'#12393f'}},{id:'sky',type:'raster',source:'sky',paint:{'raster-brightness-max':.72,'raster-contrast':.17,'raster-saturation':.25}},{id:'city',type:'fill-extrusion',source:'city',paint:{'fill-extrusion-color':['interpolate',['linear'],['get','h'],0,'#7d8584',12,'#96a29c',30,'#d0cfbc',70,'#e0e2dc'],'fill-extrusion-height':['get','h'],'fill-extrusion-opacity':.66,'fill-extrusion-vertical-gradient':true}}]}})
 map.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-left')
 map.addControl(new maplibregl.ScaleControl({maxWidth:160}),'top-left')
 const line=coordinates=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates}})
 map.on('zoomend',()=>{if(ready&&r)select(sel,false,true)})
 map.on('load',()=>{
 for(let id of ['roads','route'])map.addSource(id,{type:'geojson',data:{type:'FeatureCollection',features:[]}})
-for(let [id,source,color,width,opacity] of [['roads','roads','#ecefef',1,.23],['shadow','route','#253000',10,.7],['active','route','#c4ff00',6,1]])map.addLayer({id,source,type:'line',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':color,'line-width':width,'line-opacity':opacity}})
+for(let [id,source,color,width,opacity] of [['roads','roads','#ecefef',1.5,.42],['shadow','route','#253000',12,.8],['active','route','#c4ff00',8,1]])map.addLayer({id,source,type:'line',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':color,'line-width':width,'line-opacity':opacity}})
 for(let [name,lng,lat] of [['Monaco',7.416,43.731],['Port Hercule',7.426,43.735],['Monte Carlo',7.427,43.740],['Fontvieille',7.415,43.725]]){
 let el=document.createElement('div');el.style.cssText='pointer-events:none;color:white;font:bold 16px Arial;text-shadow:0 1px 5px black,0 1px 4px black';el.textContent=name;new maplibregl.Marker({element:el}).setLngLat([lng,lat]).addTo(map)}
 ready=true;if(d)show(idx)
@@ -34,9 +36,9 @@ let stops=d.routes.flatMap(v=>v.stops)
 $('stats').innerHTML=[['truck','500','Vans'],['box','20,000','Parcels'],['route',(total/1000).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})+' km','Distance'],['circle-check',+(100*stops.filter(s=>s[4]>=s[2]&&s[4]<=s[3]).length/stops.length).toFixed(3)+'%','On time'],['zap',d.seconds.toFixed(2)+' s','Solver time']].map(([i,n,t])=>'<div>'+icon(i)+'<b>'+n+'</b>'+t+'</div>').join('')
 $('run').innerHTML='<section>'+icon('monitor')+(d.gpu?'CUDA · '+(d.seconds===4.10276?'Tesla T4':'GPU'):'CPU')+'</section><section>'+icon('boxes')+'MPI · '+d.ranks+' processes</section><section>'+icon('cpu')+'OpenMP · '+d.threads+' threads</section><a target=_blank href="'+colab+'">Run in Colab ↗</a>'
 $('van').innerHTML=d.routes.map((_,i)=>'<option value="'+i+'">Van '+num(i)+'</option>').join('')
-show(0)}
+show(13)}
 function tab(id){for(let k of ['dispatch','fleet','analytics'])$(k).classList.toggle('active',k===id);$('panel').hidden=id==='dispatch'}
-function fit(){if(idx===0&&map.getContainer().clientWidth>680){map.jumpTo({center:[7.415,43.7318],pitch:39,bearing:-29,zoom:14.78+Math.log2(Math.min(map.getContainer().clientWidth/1050,map.getContainer().clientHeight/540))});return}let bounds=new maplibregl.LngLatBounds();r.path.forEach(i=>bounds.extend(coords[i]));map.fitBounds(bounds,{padding:{top:58,left:42,right:85,bottom:78},pitch:41,bearing:-32,maxZoom:16,duration:0})}
+function fit(){if(idx===13&&map.getContainer().clientWidth>680){map.jumpTo({center:[7.424,43.7373],pitch:43,bearing:-35,zoom:15.35+Math.log2(Math.min(map.getContainer().clientWidth/1050,map.getContainer().clientHeight/540))});return}let bounds=new maplibregl.LngLatBounds();r.path.forEach(i=>bounds.extend(coords[i]));map.fitBounds(bounds,{padding:{top:58,left:42,right:85,bottom:78},pitch:41,bearing:-32,maxZoom:16,duration:0})}
 function show(i){
 tab('dispatch');idx=i;r=d.routes[i];$('van').value=i;sel=0
 $('title').innerHTML='<span>━━</span> Assigned route · Van '+num(i)
@@ -54,11 +56,10 @@ if(focus)$('list').scrollTop=buttons[j].offsetTop-buttons[0].offsetTop
 marks.forEach(m=>m.remove());marks=[]
 let places=[],pos=coords[r.stops[j][1]]
 for(let k of [j,...r.stops.map((_,k)=>k)]){
-let loc=coords[r.stops[k][1]];let pt=map.project(loc);if(places.some(p=>p.dist(pt)<25))continue;places.push(pt)
+let loc=coords[r.stops[k][1]];let pt=map.project(loc);if(places.some(p=>p.dist(pt)<23))continue;places.push(pt)
 let el=document.createElement('button');el.className='pin';el.textContent=k+1;el.onclick=()=>select(k)
 marks.push(new maplibregl.Marker({element:el}).setLngLat(loc).addTo(map))}
-let el=document.createElement('div');el.className='van';el.innerHTML='<svg viewBox="0 0 90 44" style="width:100%;height:100%"><path fill="#fdfdfd" stroke="#222" d="M2 34V22L17 7 76 1 87 7 86 32 12 41Z"/><path fill="#283035" d="M7 22L18 10 31 11 24 23Z"/><path fill="#afe800" d="M40 35L81 13 81 23Z"/><circle cx="20" cy="36" r="6"/><circle cx="71" cy="30" r="6"/></svg>'
-marks.push(new maplibregl.Marker({element:el,offset:[0,-28]}).setLngLat(pos).addTo(map))
+let el=document.createElement('div');el.className='van';marks.push(new maplibregl.Marker({element:el,offset:[0,-32]}).setLngLat(pos).addTo(map))
 if(focus)map.easeTo({center:pos,zoom:Math.max(map.getZoom(),16),duration:450})}
 $('van').onchange=e=>show(+e.target.value)
 $('dispatch').onclick=()=>{tab('dispatch');fit()}
@@ -77,5 +78,6 @@ try{let bytes=Uint8Array.from(atob(location.hash.slice(6)),c=>c.charCodeAt(0));l
 load(await (await fetch('plan.json')).json())}
 start()
 </script></html>
+
 
 
