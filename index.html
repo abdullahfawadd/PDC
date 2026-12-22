@@ -2,22 +2,26 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#182a29;font:14px Arial,sans-serif}header,section,nav,footer{display:flex;align-items:center;gap:16px}header{background:#102c2a;color:white;padding:18px 4%}strong{font-size:21px;letter-spacing:-1px}strong i{color:#caff6a}small,footer{color:#576c69}header span{color:#caff6a}main{width:92%;margin:30px auto}h1{font-size:32px;letter-spacing:-1px;margin:6px 0}button,label,a,input,select{font:inherit;border:1px solid #ced8d5;border-radius:8px;background:white;color:inherit;padding:10px;cursor:pointer;text-decoration:none}label{background:#ccfc79;color:#102c2a;border:none;margin-left:auto}label:focus-within{outline:3px solid orange}input[type=file]{position:absolute;width:1px;opacity:0}nav{margin:24px 0;background:white;border:1px solid #dae3df;border-radius:14px;padding:20px;justify-content:space-between}nav div{flex:1;padding-left:15px;border-left:3px solid #99cd52}b{display:block;font-size:26px;margin-top:6px;letter-spacing:-1px}article{display:grid;grid-template-columns: minmax(0,1fr) 340px;gap:18px}aside,figure{background:white;border-radius:16px;overflow:hidden;border:1px solid #dae3df;margin:0}aside{padding:18px}figure{position:relative;background:#102c2a;height:570px}canvas{width:100%;height:100%}figure section,figure footer{position:absolute;left:16px;right:16px;top:16px;justify-content:space-between;color:white}figure footer{top:auto;bottom:16px;font-size:12px}figure button{background:#234642;border-color:#58736b}aside section{justify-content:space-between;gap:5px}input{width:85px}p{line-height:1.6}#list{max-height:375px;overflow:auto}#list section{padding:10px 2px;border-top:1px solid #edf1ef;cursor:pointer}#list section:hover,#list .active{background:#e7f8d6}em{background:#e7efec;font:12px monospace;padding:6px;border-radius:5px}footer{margin-top:14px;justify-content:space-between}button:hover{border-color:#7fb03a}@media(max-width:850px){article{grid-template-columns:1fr}nav{display:grid;grid-template-columns:1fr 1fr}figure{height:390px}header span{display:none}main>section{flex-wrap:wrap}b{font-size:20px}}
 main>section{background:#073331 url(fleet.png) right center/auto 100% no-repeat;color:white;padding:26px;border-radius:18px;display:block}main>section small{color:#caff80}#csv{color:#12342e;margin-top:16px;background:#caff80;border:0}h1{font-size:38px;letter-spacing:-1.6px}body{font-family:"Segoe UI",Arial,sans-serif}nav{margin:16px 0}main{margin-top:18px}aside{height:570px}#list{height:350px}header{padding-block:12px}@media(max-width:720px){main>section{background-size:100% auto;background-position:bottom;padding:18px 18px 30%;background-color:#052e2c}h1{font-size:30px}nav{padding:12px}nav div{padding-left:8px}}
+
+header{background:white;color:#101f20;border-bottom:1px solid #ddd;padding:12px 2%}strong i{color:#92c900}header span,#csv{background:#d1ff53;color:#101f20;border-radius:9px;padding:10px 18px;font-weight:600;margin:0}label{background:white;border:1px solid #a7b5b4}
+main{width:96%;display:grid;grid-template-columns:320px minmax(0,1fr);gap:14px}article{display:contents}aside{grid-column:1;grid-row:1/4;height:auto;padding:14px}main>section{padding:0;background:none;color:#101f20}main>section small{color:#546769}main>section>div{display:flex;align-items:center;gap:18px;flex-wrap:wrap}h1{order:-1;margin:0}nav{margin:0;padding:0;background:none;border:none;gap:8px}nav div{background:white;border:1px solid #dbe3e2;border-radius:12px;padding:14px 10px;font-size:13px}b{font-size:clamp(18px,1.85vw,30px)}figure{height:clamp(435px,60vh,740px)}#list{height:300px}#list em{border-radius:50%;background:#d6ff77}#photo{height:135px;margin:14px 0;border-radius:10px;background:url(fleet.png) right center/cover}#detail{margin:8px 0 14px}#detail b{font-size:22px}#zoom{position:absolute;right:14px;top:74px;display:grid;gap:5px}#zoom button{color:white;font-size:18px}main>footer{grid-column:1/-1;margin:0}
+@media(max-width:1040px){main{display:block}nav,aside{margin:14px 0}header{gap:6px}header strong{font-size:17px}label,#csv{font-size:12px;padding:8px}#photo{background-size:cover;height:180px}figure{height:420px}main>section>div{gap:6px}#run{width:100%}}
 </style>
-<header><strong><i>↗</i> RouteOptima</strong><span> / &nbsp; Dispatch</span><label>Import plan<input type=file accept=".json" id=file></label></header>
-<main><section><div style="margin-right:auto"><small>MONACO &nbsp; / &nbsp; MORNING SHIFT</small><h1>Fleet overview</h1><small id=run>Loading plan…</small></div><button id=csv>↓ Export manifest</button></section>
-<nav id=stats></nav><article><figure><canvas></canvas><section><strong id=title></strong><button id=mode>All routes</button></section><footer><span>● Stops &nbsp; ■ Depot &nbsp; <span style="color:#ffab65">● Selected</span></span>© OpenStreetMap contributors</footer></figure>
-<aside><section><button id=prev aria-label="Previous van">←</button> Van <input aria-label="Van number" id=van type=number min=1 max=500 value=1><button id=next aria-label="Next van">→</button></section><p id=detail></p><section><small>STOP / PARCEL</small><small>ARRIVAL / WINDOW</small></section><div id=list></div></aside></article>
+<header><strong><i>↗</i> RouteOptima</strong><span>Dispatch</span><label>Import plan<input type=file accept=".json" id=file></label><button id=csv>↓ Export manifest</button></header>
+<main><section><div style="margin-right:auto"><small>MONACO &nbsp; / &nbsp; MORNING SHIFT</small><h1>Fleet overview</h1><small id=run>Loading plan…</small></div></section>
+<nav id=stats></nav><article><figure><canvas></canvas><div id=zoom><button aria-label="Zoom in" id=plus>+</button><button aria-label="Zoom out" id=minus>−</button></div><section><strong id=title></strong><button id=mode>All routes</button></section><footer><span>● Stops &nbsp; ■ Depot &nbsp; <span style="color:#ffab65">● Selected</span></span>© OpenStreetMap contributors</footer></figure>
+<aside><section><button id=prev aria-label="Previous van">←</button> Van <input aria-label="Van number" id=van type=number min=1 max=500 value=1><button id=next aria-label="Next van">→</button></section><div id=photo></div><p id=detail></p><section><small>STOP / PARCEL</small><small>ARRIVAL / WINDOW</small></section><div id=list></div></aside></article>
 <footer>Synthetic orders · 06:00 departure · Local time <a href="https://www.openstreetmap.org/copyright">OSM / ODbL</a></footer></main>
 <script>
 const $=s=>document.getElementById(s),c=document.querySelector('canvas'),ctx=c.getContext('2d'),time=t=>new Date((21600+t)*1000).toISOString().slice(11,19)
-let d,r,all=false,sel=0
+let zoom=1,d,r,all=false,sel=0
 function load(p){
 if(p.routes?.length!==500||!p.nodes||!p.roads)throw Error('Invalid plan')
 d=p;let stops=d.routes.flatMap(v=>v.stops)
 $('run').textContent=(d.gpu?'CUDA + ':'')+'OpenMP · '+d.threads+' threads per process · '+d.ranks+' process(es)'
 $('stats').innerHTML=['Vans|500','Parcels|'+stops.length.toLocaleString('en-US'),'Distance|'+(d.routes.reduce((a,v)=>a+v.meters,0)/1000).toFixed(1)+' km','On time|'+(100*stops.filter(s=>s[4]>=s[2]&&s[4]<=s[3]).length/stops.length).toFixed(2)+'%','Solver time|'+Number(d.seconds).toFixed(2)+' s'].map(v=>'<div>'+v.replace('|','<b>')+'</b></div>').join('')
 show(1)}
-function show(i){
+function show(i){zoom=1;
 i=Math.min(500,Math.max(1,Math.round(i)||1));$('van').value=i;r=d.routes[i-1];sel=0
 $('detail').innerHTML='<b>'+ (r.meters/1000).toFixed(2)+' km</b>'+r.stops.length+' parcels · Return '+time(r.seconds)
 $('list').innerHTML=r.stops.map(([id,u,a,b,t],j)=>'<section tabindex=0><em>'+String(j+1).padStart(2,'0')+'</em> #'+(+id+1)+'<div style="text-align:right;margin-left:auto">'+time(t)+'<br><small>'+time(a).slice(0,5)+' – '+time(b).slice(0,5)+'</small></div></section>').join('')
@@ -28,7 +32,7 @@ $('title').textContent=all?'Fleet coverage':'Van '+String($('van').value).padSta
 $('mode').textContent=all?'Focus van':'All routes'
 ;[...$('list').children].forEach((e,j)=>e.classList.toggle('active',j===sel))
 let w=c.clientWidth,h=c.clientHeight;c.width=w*2;c.height=h*2;ctx.scale(2,2)
-let pts=all?d.nodes:r.path.map(i=>d.nodes[i]),axis=k=>pts.map(p=>p[k]),lo=k=>Math.min(...axis(k)),hi=k=>Math.max(...axis(k)),z=Math.min((w-90)/Math.max(200,hi(0)-lo(0)),(h-150)/Math.max(200,hi(1)-lo(1))),x=(hi(0)+lo(0))/2,y=(hi(1)+lo(1))/2
+let pts=all?d.nodes:r.path.map(i=>d.nodes[i]),axis=k=>pts.map(p=>p[k]),lo=k=>Math.min(...axis(k)),hi=k=>Math.max(...axis(k)),z=zoom*Math.min((w-90)/Math.max(200,hi(0)-lo(0)),(h-150)/Math.max(200,hi(1)-lo(1))),x=(hi(0)+lo(0))/2,y=(hi(1)+lo(1))/2
 let p=d.nodes.map(([a,b])=>[w/2+(a-x)*z,h/2+(b-y)*z])
 ctx.lineJoin='round';ctx.lineCap='round'
 function lines(paths,color,width){ctx.beginPath();for(let path of paths){ctx.moveTo(...p[path[0]]);for(let i of path)ctx.lineTo(...p[i])}ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
@@ -38,7 +42,7 @@ lines([r.path],'#caff74',4)
 function dot(i,s,color){ctx.beginPath();ctx.arc(...p[i],s,0,7);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#102c2a';ctx.lineWidth=2;ctx.stroke()}
 r.stops.forEach(s=>dot(s[1],4,'white'));let [a,b]=p[r.path[0]];ctx.fillStyle='#caff74';ctx.fillRect(a-7,b-7,14,14);dot(r.stops[sel][1],8,'#ffab65')
 }
-$('mode').onclick=()=>{all=!all;draw()};onresize=draw
+$('mode').onclick=()=>{all=!all;zoom=1;draw()};onresize=draw;$('plus').onclick=()=>{zoom=Math.min(5,zoom*1.3);draw()};$('minus').onclick=()=>{zoom=Math.max(.3,zoom/1.3);draw()}
 $('prev').onclick=()=>show(+$('van').value-1);$('next').onclick=()=>show(+$('van').value+1);$('van').onchange=e=>show(+e.target.value)
 $('file').onchange=async e=>{try{load(JSON.parse(await e.target.files[0].text()))}catch{alert('Choose a RouteOptima plan.json')}}
 $('csv').onclick=()=>{let a=document.createElement('a');a.download='manifest.csv';a.href=URL.createObjectURL(new Blob([['van,stop,parcel,node,opens,closes,arrival',...d.routes.flatMap((v,i)=>v.stops.map(([id,u,s,e,t],j)=>[i+1,j+1,id+1,u,time(s),time(e),time(t)].join(',')))].join('\n')]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}

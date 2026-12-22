@@ -18,7 +18,7 @@ python3 verify.py
 
 For OpenMP alone use `g++ -std=c++17 -O3 -fopenmp route.cpp -o route` and run directly. On Windows with MinGW use route.exe. Seed defaults to 52. Each run overwrites plan.json. For UI tests install Python playwright and Chrome, then run python test_ui.py.
 
-In Colab select a GPU runtime and run both cells. The notebook uses two Open MPI processes sharing a single GPU, downloads public sources, compiles with nvcc, verifies results and downloads plan.json. GPU availability varies. No GPU benchmark claimed.
+In Colab select a GPU runtime and run both cells. The notebook uses two Open MPI processes sharing a single GPU, downloads public sources, compiles with nvcc, verifies results and downloads plan.json. GPU availability varies. Colab Tesla T4 measured 4.10276 s with two ranks. The downloaded plan passed verify.py locally. This includes GPU initialization and is slower than the local CPU measurement on different hardware. plan.json contains that GPU result and mpi.json the WSL result. Run python standalone.py to package a double-clickable offline RouteOptima.html. The generated concept.png is an illustration, while dashboard.png is the running interface.
 
 ## Method and assumptions
 1. The supplied city.txt contains 4,931 nodes and 7,183 directed edges. Dynamic OpenMP scheduling distributes Dijkstra searches from all nodes including two depots. Predecessors reconstruct the street geometry.
@@ -33,3 +33,4 @@ Debian WSL, MPICH, two local ranks with two threads each, seed 52. Solver report
 
 ## Data
 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Derived road data distributed under ODbL. To regenerate, download [Geofabrik Monaco](https://download.geofabrik.de/europe/monaco-latest.osm.pbf) as city.pbf, install osmium and networkx with pip and run python prepare.py. Latest data may change. The model uses the largest strongly connected component of selected road classes, approximate projected lengths and basic one-way rules. It omits traffic and turn restrictions. For coursework only.
+
